@@ -1,0 +1,14 @@
+<!-- index.html -->
+<button id="get">GET</button>
+<button id="post">POST JSON</button>
+<script>
+  const API = 'http://localhost:4000/tasks';
+  document.getElementById('get').onclick = () =>
+    fetch(API).then(r => r.json()).then(console.log).catch(console.error);
+  document.getElementById('post').onclick = () =>
+    fetch(API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ title: 'Desde el navegador' }),
+    }).then(r => r.json()).then(console.log).catch(console.error);
+</script>
