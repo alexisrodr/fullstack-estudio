@@ -1,4 +1,20 @@
-import { describir, posicion } from './narrowing';
+import { z } from 'zod';
+import { fetchWithRetry } from './fetch-with-retry';
 
-console.log(describir({ type: 'click', x: 10, y: 20 })); // Click en (10, 20)
-console.log(posicion({ type: 'scroll', delta: 5 }));     // sin coordenadas
+const TodoSchema = z.object({
+  userId: z.number(),
+  id: z.number(),
+  title: z.string(),
+  completed: z.boolean(),
+});
+type Todo = z.infer<typeof TodoSchema>;
+
+const datos = await fetchWithRetry('https://jsonplaceholder.typicode.com/todos/1');
+const r = TodoSchema.safeParse(datos);
+
+if (r.success) {
+  const todo: Todo = r.data;
+  console.log(todo.title);
+} else {
+  console.log(r.error.issues);
+}

@@ -1,4 +1,4 @@
-type Resultado =
+export type Resultado =
   | { kind: 'ok'; value: number }
   | { kind: 'error'; message: string }
   | { kind: 'loading' };

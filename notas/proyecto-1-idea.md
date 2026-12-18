@@ -9,13 +9,36 @@ Aplicación web donde un local de salas de escape publica sus salas y turnos, y 
 - Cliente: ver salas y disponibilidad, reservar para su grupo, cancelar sus reservas y ver su historial.
 - Admin (dueño o encargado): gestionar salas, horarios y precios, ver y cancelar cualquier reserva, bloquear franjas por mantenimiento.
 
-## Entidades (borrador)
+## Modelo de dominio (v1, de los schemas de Zod)
 
-- User: nombre, email, contraseña (hash), rol.
-- Room (sala): nombre, temática, dificultad, duración del juego, mínimo y máximo de jugadores, precio por jugador, tiempo de reseteo entre grupos.
-- AvailabilityRule: sala, día de la semana, horarios de los turnos.
-- Booking: usuario, sala, inicio, fin, cantidad de jugadores, precio total, estado (confirmada, cancelada).
-- Block: sala, inicio, fin, motivo.
+### Usuario
+
+- id, nombre, email, rol (admin | cliente)
+
+### Sala
+
+- id, nombre, tematica, dificultad (1 a 5)
+- duracionMin, reseteoMin
+- minJugadores, maxJugadores (regla: min no puede superar a max)
+- precioPorJugador
+
+### Reserva
+
+- id, salaId, usuarioId
+- inicio, fin (UTC; regla: inicio anterior a fin)
+- jugadores, precioTotal
+- estado (confirmada | cancelada)
+
+### Lo que manda el cliente al crear una reserva
+
+- salaId, jugadores, inicio
+- El servidor calcula: fin, precioTotal y estado
+
+## Pendiente de modelar (semanas 3 y 4, con la base de datos)
+
+- Horarios de atención de cada sala
+- Bloqueos por mantenimiento
+- Restricción para que dos reservas de la misma sala no se solapen, incluyendo el tiempo de reseteo
 
 ## MVP
 
